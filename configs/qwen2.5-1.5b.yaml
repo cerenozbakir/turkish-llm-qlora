@@ -1,0 +1,31 @@
+# QLoRA run that fits a free Colab T4 (16 GB) in roughly 1-1.5 hours.
+model: Qwen/Qwen2.5-1.5B-Instruct
+output_dir: outputs/qwen2.5-1.5b-tr
+
+data:
+  dataset: turkish-nlp-suite/InstrucTurca   # 2.5M rows, CC BY-SA 4.0
+  input_field: Input
+  output_field: Output
+  n_train: 20000          # sampled after cleaning
+  n_val: 500
+  max_seq_len: 1024
+  min_output_chars: 20
+  seed: 42
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+train:
+  epochs: 1
+  lr: 2.0e-4
+  batch_size: 4
+  grad_accum: 4           # effective batch 16
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  logging_steps: 20
+  eval_steps: 200
+  save_steps: 200
+  completion_only_loss: true   # mask the prompt, learn only the answer
