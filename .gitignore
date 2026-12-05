@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# training artifacts
+outputs/
+data/
+wandb/
+.ipynb_checkpoints/
+.env
